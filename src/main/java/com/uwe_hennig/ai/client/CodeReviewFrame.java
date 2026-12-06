@@ -41,13 +41,13 @@ import com.uwe_hennig.ai.system.OllamaRequestConfig;
 public class CodeReviewFrame extends JFrame {
     private final JTextField pathField = new JTextField(35);
     private final JTextArea resultArea = new JTextArea(20, 60);
-    private final JButton runButton = new JButton("Start analysis");
+    private final JButton runButton = new JButton("Start task");
     private final Map<SystemReviewPrompt, JCheckBox> checkBoxes = new EnumMap<>(SystemReviewPrompt.class);
 
     private final OllamaClient ollamaClient;
 
     public CodeReviewFrame(OllamaClient ollamaClient) {
-        super("Ollama Code Reviewer");
+        super("Ollama Code Manager");
         this.ollamaClient = ollamaClient;
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -59,7 +59,7 @@ public class CodeReviewFrame extends JFrame {
         JButton browseButton = new JButton("Select file...");
         browseButton.addActionListener(e -> chooseFile());
 
-        topPanel.add(new JLabel("Java-Datei:"), BorderLayout.WEST);
+        topPanel.add(new JLabel("Java-File:"), BorderLayout.WEST);
         topPanel.add(pathField, BorderLayout.CENTER);
         topPanel.add(browseButton, BorderLayout.EAST);
         add(topPanel, BorderLayout.NORTH);
@@ -108,14 +108,14 @@ public class CodeReviewFrame extends JFrame {
             return;
         }
 
-        // Alle angehakten Enums einsammeln
+        // Collect all the selected enums
         List<SystemReviewPrompt> selected = checkBoxes.entrySet().stream()
             .filter(entry -> entry.getValue().isSelected())
             .map(Map.Entry::getKey)
             .toList();
 
         if (selected.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Please select at least one exam.");
+            JOptionPane.showMessageDialog(this, "Please select at least one task.");
             return;
         }
 
