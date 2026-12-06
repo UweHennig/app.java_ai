@@ -1,0 +1,12 @@
+# Maven Build-Ordner
+target/
+
+# Eclipse Projekt-Dateien
+.settings/
+.project
+.classpath
+.factorypath
+
+# System-Dateien
+.DS_Store
+Thumbs.db
