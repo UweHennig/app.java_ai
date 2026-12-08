@@ -57,7 +57,7 @@ public class CodeReviewFrame extends JFrame {
         JPanel topPanel = new JPanel(new BorderLayout(5, 5));
         topPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 0, 10));
         JButton browseButton = new JButton("Select file...");
-        browseButton.addActionListener(e -> chooseFile());
+        browseButton.addActionListener(_ -> chooseFile());
 
         topPanel.add(new JLabel("Java-File:"), BorderLayout.WEST);
         topPanel.add(pathField, BorderLayout.CENTER);
@@ -85,7 +85,7 @@ public class CodeReviewFrame extends JFrame {
 
         // 4. BELOW: Start button
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        runButton.addActionListener(e -> startReview());
+        runButton.addActionListener(_ -> startReview());
         bottomPanel.add(runButton);
         add(bottomPanel, BorderLayout.SOUTH);
 

@@ -11,7 +11,13 @@
 		<compiler-showWarnings>true</compiler-showWarnings>
 		<maven.compiler.release>26</maven.compiler.release>
 	</properties>
-	
+   <licenses>
+        <license>
+            <name>GNU General Public License v3.0</name>
+            <url>https://www.gnu.org/licenses/gpl-3.0.html</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>	
 	<dependencies>
         <dependency>
             <groupId>tools.jackson.core</groupId>
@@ -46,6 +52,33 @@
         			<release>26</release>
 	  			</configuration>
 	    		</plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>    
+                    <configuration>
+                        <argLine>--enable-final-field-mutation=ALL-UNNAMED</argLine>
+                    </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>license-maven-plugin</artifactId>
+                <version>2.4.0</version>
+                <configuration>
+                    <outputDirectory>${project.basedir}</outputDirectory>
+                    <thirdPartyFilename>THIRD-PARTY.txt</thirdPartyFilename>
+                    <sortArtifactByName>true</sortArtifactByName>
+                </configuration>
+                <executions>
+                  <execution>
+                    <id>generate-licenses</id>
+                    <phase>generate-resources</phase>
+                    <goals>
+                      <goal>add-third-party</goal>
+                    </goals>
+                  </execution>
+                </executions>
+            </plugin>
 		</plugins>
   	</build>  
 </project>

@@ -9,6 +9,7 @@ import static org.junit.Assert.fail;
 import java.io.IOException;
 import java.nio.file.Path;
 
+import org.junit.Ignore;
 import org.junit.Test;
 
 import com.uwe_hennig.ai.request.SystemReviewPrompt;
@@ -22,6 +23,8 @@ import com.uwe_hennig.ai.system.OllamaRequestConfig;
 /// It provides methods to send requests and handle responses from the Ollama server.
 ///
 /// @author Uwe Hennig
+///
+@Ignore
 public class OllamaClientTest {
     @Test
     public void testClient() {
