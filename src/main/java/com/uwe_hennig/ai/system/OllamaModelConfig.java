@@ -25,6 +25,7 @@ public record OllamaModelConfig(String model, Integer numCtx, Double temperature
     }
 
     public static OllamaModelConfig createDefault() {
+        //return new OllamaModelConfig("qwen2.5-coder:14b", 8192, 0.7D, 0.85D);
         return new OllamaModelConfig("qwen2.5-coder:14b", 8192, 0.7D, 0.85D);
     }
 
